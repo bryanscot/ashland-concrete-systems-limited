@@ -124,7 +124,7 @@
   function mode(p) {
     return p.category === "blocks"
       ? "wall"
-      : p.category === "kerbs"
+      : p.category === "kerbs" || p.category === "culverts"
         ? "run"
         : "area";
   }
@@ -133,6 +133,11 @@
     form.querySelectorAll("[data-mode]").forEach(function (el) {
       el.hidden = el.dataset.mode !== m;
     });
+    var cul = product().category === "culverts",
+      rl = document.querySelector('label[for="c-run"]'),
+      rh = $("c-run-hint");
+    if (rl) rl.textContent = cul ? "Culvert run length (m)" : "Kerb run length (m)";
+    if (rh) rh.textContent = cul ? "Enter the total length of culvert run needed." : "Enter the total length of kerb needed.";
     out.innerHTML = '<p class="muted">Your estimate will appear here.</p>';
   }
   sel.addEventListener("change", syncMode);
@@ -160,6 +165,9 @@
       unitText,
       basisText;
     var allow = Math.min(Math.max(n("c-allow"), 0), 30);
+    var cul = p.category === "culverts",
+      noun = cul ? "culvert pipe" : "kerb",
+      pw = cul ? "culvert pipes" : "pieces";
     if (m === "area") {
       qty = n("c-area") > 0 ? n("c-area") : n("c-len") * n("c-wid");
       if (!(qty > 0))
@@ -195,10 +203,10 @@
     } else {
       qty = n("c-run");
       if (!(qty > 0))
-        return error("Please enter the kerb run length in metres.");
+        return error("Please enter the " + noun + " run length in metres.");
       unit = d.l / 1000;
-      unitText = "each kerb is " + unit + " m long";
-      basisText = fmt(qty) + " m of kerb";
+      unitText = "each " + noun + " is " + unit + " m long";
+      basisText = fmt(qty) + " m of " + noun;
     }
     var net = Math.ceil(qty / unit),
       total = Math.ceil((qty / unit) * (1 + allow / 100));
@@ -209,7 +217,7 @@
       WA.productLabel(p) +
       ". My estimate is about " +
       fmt(total) +
-      " pieces for " +
+      " " + pw + " for " +
       basisText +
       " (including a " +
       allow +
@@ -217,7 +225,7 @@
     out.innerHTML =
       '<p class="big">About <strong>' +
       fmt(total) +
-      "</strong> pieces</p>" +
+      "</strong> " + pw + "</p>" +
       "<p>" +
       WA.productLabel(p) +
       " for " +
@@ -225,11 +233,11 @@
       ".</p>" +
       '<ul class="muted"><li>Exact fit: ' +
       fmt(net) +
-      " pieces</li><li>Allowance (" +
+      " " + pw + "</li><li>Allowance (" +
       allow +
       "%): " +
       fmt(total - net) +
-      " pieces</li><li>" +
+      " " + pw + "</li><li>" +
       unitText +
       "</li></ul>" +
       '<p class="small muted">Estimate only. Please confirm the final quantity with us.</p>' +

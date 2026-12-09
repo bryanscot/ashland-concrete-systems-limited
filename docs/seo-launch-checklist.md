@@ -22,7 +22,7 @@ Tick items when done. Status was checked against the repository on 2026-11-12. R
 - [x] Pages not meant for search are marked `noindex` (`catalogue.html`, `404.html`).
 
 ### Content and structure
-- [x] Separate crawlable pages for each category (`/cabro-pavers/`, `/hollow-blocks/`, `/kerb-stones/`) and each product (`/products/<id>/`).
+- [x] Separate crawlable pages for each category (`/cabro-pavers/`, `/hollow-blocks/`, `/kerb-stones/`, `/culverts/`) and each product (`/products/<id>/`).
 - [x] FAQ page, quantity calculator page and careers page.
 - [x] Internal links: footer, Products dropdown, product cards and related products.
 - [ ] Real photographs of finished projects and the factory, with descriptive alt text. Needs: TODO(owner).

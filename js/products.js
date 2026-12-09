@@ -120,13 +120,50 @@ window.ASHLAND_PRODUCTS = [
     shownIn:
       "Photo shows the road channel installed along a newly paved roadway.",
   }, 
+  {
+    id: "culvert-450",
+    name: "Ashland Culvert 450",
+    category: "culverts",
+    dims: { l: 1000, w: 450, h: null }, // l = length, w = internal diameter (confirm nominal vs actual with Ashland), h = wall thickness: UNKNOWN until supplied
+    image: "assets/images/ashland-culvert-450-block.webp",
+    inUseImage: "assets/images/ashland-culvert-450-inuse.webp",
+    alt: "Ashland Culvert 450, a precast concrete culvert pipe with a 450 mm internal diameter, at the yard",
+    inUseAlt: "Ashland Culvert 450 precast concrete culvert pipes on site",
+    description: "Precast concrete culvert, 1000 mm long with a 450 mm internal diameter.",
+    shownIn: "Used to carry water under roads, driveways and access points; confirm your site and drainage requirements with us.",
+  },
+  {
+    id: "culvert-600",
+    name: "Ashland Culvert 600",
+    category: "culverts",
+    dims: { l: 1000, w: 600, h: null }, // l = length, w = internal diameter (confirm nominal vs actual with Ashland), h = wall thickness: UNKNOWN until supplied
+    image: "assets/images/ashland-culvert-600-block.webp",
+    inUseImage: "assets/images/ashland-culvert-600-inuse.webp",
+    alt: "Ashland Culvert 600, a precast concrete culvert pipe with a 600 mm internal diameter, at the yard",
+    inUseAlt: "Ashland Culvert 600 precast concrete culvert pipes on site",
+    description: "Precast concrete culvert, 1000 mm long with a 600 mm internal diameter.",
+    shownIn: "Used to carry water under roads, driveways and access points; confirm your site and drainage requirements with us.",
+  },
+  {
+    id: "culvert-900",
+    name: "Ashland Culvert 900",
+    category: "culverts",
+    dims: { l: 1000, w: 900, h: null }, // l = length, w = internal diameter (confirm nominal vs actual with Ashland), h = wall thickness: UNKNOWN until supplied
+    image: "assets/images/ashland-culvert-900-block.webp",
+    inUseImage: "assets/images/ashland-culvert-900-inuse.webp",
+    alt: "Ashland Culvert 900, a precast concrete culvert pipe with a 900 mm internal diameter, at the yard",
+    inUseAlt: "Ashland Culvert 900 precast concrete culvert pipes on site",
+    description: "Precast concrete culvert, 1000 mm long with a 900 mm internal diameter.",
+    shownIn: "Used to carry water under roads, driveways and access points; confirm your site and drainage requirements with us.",
+  },
 ];
 
 window.ASHLAND_CATEGORIES = [
   { id: "all", label: "All products" },
   { id: "paving", label: "Cabro & paving" },
   { id: "blocks", label: "Hollow blocks" },
-  { id: "kerbs", label: "Kerbs" }
+  { id: "kerbs", label: "Kerbs" },
+  { id: "culverts", label: "Culverts", dimKeys: ["w", "l"], dimLabels: ["Internal diameter", "Length"] }
 ];
 
 window.cm_PRODUCTS = window.ASHLAND_PRODUCTS;

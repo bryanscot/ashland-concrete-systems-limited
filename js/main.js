@@ -113,12 +113,12 @@
   filtersEl.innerHTML = CATS.map(c => '<button type="button" class="chip" data-cat="' + c.id + '" aria-pressed="' + (c.id === "all") + '">' + esc(c.label) + '</button>').join("");
 
   function cardHTML(p) {
-    const d = p.dims;
+    const d = p.dims, L = WA.dimLabels(p), K = WA.dimKeys(p);
     return '<article class="card" data-id="' + p.id + '">' +
       '<button class="card-media" type="button" data-details="' + p.id + '" aria-label="View details for ' + esc(p.name) + '">' +
       '<img src="' + p.image + '" alt="' + esc(p.alt) + '" loading="lazy" width="600" height="450"></button>' +
-      '<div class="dims" role="group" aria-label="Dimensions in millimetres">' +
-      '<span><b>' + d.l + '</b>Length</span><span><b>' + d.w + '</b>Width</span><span><b>' + d.h + '</b>Height <i>mm</i></span></div>' +
+      '<div class="dims"' + (K.length === 2 ? ' style="grid-template-columns:repeat(2,1fr)"' : '') + ' role="group" aria-label="Dimensions in millimetres">' +
+      K.map((k, i) => '<span><b>' + WA.dimVal(p, k) + '</b>' + esc(L[i]) + (i === K.length - 1 ? ' <i>mm</i>' : '') + '</span>').join("") + '</div>' +
       '<div class="card-body"><h3><a class="card-link" href="/products/' + p.id + '/">' + esc(p.name) + '</a></h3><p>' + esc(p.description) + '</p>' +
       '<div class="card-actions">' +
       '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + WA.whatsappLink(WA.productMessage(p)) + '">Enquire on WhatsApp</a>' +
@@ -132,7 +132,7 @@
     const shown = P.filter(p => {
       if (activeCat !== "all" && p.category !== activeCat) return false;
       if (!q) return true;
-      const hay = (p.name + " " + p.description + " " + WA.formatDims(p) + " " + p.dims.l + " " + p.dims.w + " " + p.dims.h).toLowerCase();
+      const hay = (p.name + " " + p.description + " " + WA.formatDims(p) + " " + p.dims.l + " " + p.dims.w + " " + (p.dims.h == null ? "" : p.dims.h)).toLowerCase();
       return q.split(/\s+/).every(t => hay.includes(t));
     });
     grid.innerHTML = shown.map(cardHTML).join("");
@@ -158,7 +158,8 @@
   /* ---------- Product dialog ---------- */
   const pDlg = $("#product-dialog");
   function openProduct(id) {
-    const p = byId(id), d = p.dims;
+    const p = byId(id), d = p.dims, L = WA.dimLabels(p), K = WA.dimKeys(p);
+    const mm = v => v == null ? "To be confirmed" : v + " mm";
     pDlg.innerHTML =
       '<div class="dlg-head"><h2 id="pd-title">' +
       esc(p.name) +
@@ -171,22 +172,16 @@
       '">' +
       '<img src="' +
       p.inUseImage +
-      '" alt="Illustrative image of ' +
-      esc(p.name) +
-      ' in use" loading="lazy">' +
+      '" alt="' +
+      esc(p.inUseAlt || ("Illustrative image of " + p.name + " in use")) +
+      '" loading="lazy">' +
       '</div><div class="pd-info"><p>' +
       esc(p.description) +
       "</p>" +
       '<table><caption class="sr-only">Dimensions of ' +
       esc(p.name) +
       "</caption><tbody>" +
-      '<tr><th scope="row">Length</th><td>' +
-      d.l +
-      ' mm</td></tr><tr><th scope="row">Width</th><td>' +
-      d.w +
-      ' mm</td></tr><tr><th scope="row">Height</th><td>' +
-      d.h +
-      " mm</td></tr></tbody></table>" +
+      K.map((k, i) => '<tr><th scope="row">' + esc(L[i]) + '</th><td>' + mm(d[k]) + '</td></tr>').join("") + "</tbody></table>" +
       '<p class="muted small">' +
       esc(p.shownIn) +
       " Images are illustrative. Please confirm this is the right product for your project when you enquire.</p>" +

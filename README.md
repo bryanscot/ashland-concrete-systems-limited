@@ -1,6 +1,6 @@
 # Ashland Concrete Systems Limited — website
 
-Marketing and quotation website for Ashland Concrete Systems Limited (cabro pavers, hollow blocks and kerb stones), Murang'a Industrial Park, Makenji, Kenya. Visitors browse the catalogue and request a quotation on WhatsApp.
+Marketing and quotation website for Ashland Concrete Systems Limited (cabro pavers, hollow blocks, kerb stones and culverts), Murang'a Industrial Park, Makenji, Kenya. Visitors browse the catalogue and request a quotation on WhatsApp.
 
 - **Live (preview) address:** https://ashland-concrete-systems-limited.vercel.app
 - **Production domain:** not set yet. TODO(owner). See [docs/domain-migration-checklist.md](docs/domain-migration-checklist.md).
@@ -84,7 +84,7 @@ assets/logo/          Logo and favicons
 assets/Ashland-Product-Catalogue.pdf   Generated
 .github/workflows/    catalogue-pdf.yml
 docs/                 Guides, runbook, checklists, decisions
-GENERATED (do not edit by hand): cabro-pavers/ hollow-blocks/ kerb-stones/ products/ faq/
+GENERATED (do not edit by hand): cabro-pavers/ hollow-blocks/ kerb-stones/ culverts/ products/ faq/
   quantity-calculator/ careers/ privacy.html sitemap.xml robots.txt
 ```
 
