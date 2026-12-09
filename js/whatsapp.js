@@ -3,8 +3,15 @@
 (function () {
   const C = window.ASHLAND_CONFIG;
 
+  function cat(p) { return (window.ASHLAND_CATEGORIES || []).find(function (c) { return c.id === p.category; }) || {}; }
+  function dimLabels(p) { return cat(p).dimLabels || ["Length", "Width", "Height"]; }
+  function dimVal(p, k) { return p.dims[k] == null ? "TBC" : p.dims[k]; }
   function formatDims(p) {
-    return p.dims.l + " × " + p.dims.w + " × " + p.dims.h + " mm";
+    const d = p.dims, L = cat(p).dimLabels;
+    if (!L) return d.l + " × " + d.w + " × " + d.h + " mm";
+    return ["l", "w", "h"].map(function (k, i) {
+      return d[k] == null ? null : d[k] + " mm " + L[i].toLowerCase();
+    }).filter(Boolean).join(" × ");
   }
   function productLabel(p) {
     return p.name + " (" + formatDims(p) + ")";
@@ -57,5 +64,5 @@
     return hasPin() ? "https://www.google.com/maps/dir/?api=1&destination=" + C.geo.lat + "," + C.geo.lng : "";
   }
 
-  window.AshlandWA = { formatDims, productLabel, whatsappLink, generalMessage, productMessage, multiProductMessage, formMessage, hasPin, mapLink, directionsLink };
+  window.AshlandWA = { formatDims, dimLabels, dimVal, productLabel, whatsappLink, generalMessage, productMessage, multiProductMessage, formMessage, hasPin, mapLink, directionsLink };
 })();

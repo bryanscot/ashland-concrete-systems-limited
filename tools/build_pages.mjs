@@ -30,7 +30,25 @@ const esc = (s) =>
         c
       ],
   );
-const dimsText = (p) => `${p.dims.l} × ${p.dims.w} × ${p.dims.h} mm`;
+const catDef = (id) => CATLIST.find((c) => c.id === id) || {};
+const dimLabels = (p) => catDef(p.category).dimLabels || ["Length", "Width", "Height"];
+const dimVal = (p, k) => (p.dims[k] == null ? "TBC" : p.dims[k]);
+const dimsText = (p) => {
+  const L = catDef(p.category).dimLabels, d = p.dims;
+  if (!L) return `${d.l} × ${d.w} × ${d.h} mm`;
+  return ["l", "w", "h"].map((k, i) => (d[k] == null ? null : `${d[k]} mm ${L[i].toLowerCase()}`)).filter(Boolean).join(" × ");
+};
+const dimStrip = (p) => {
+  const L = dimLabels(p);
+  return `<div class="dims" role="group" aria-label="Dimensions in millimetres"><span><b>${dimVal(p, "l")}</b>${esc(L[0])}</span><span><b>${dimVal(p, "w")}</b>${esc(L[1])}</span><span><b>${dimVal(p, "h")}</b>${esc(L[2])} <i>mm</i></span></div>`;
+};
+const dimSentence = (p) => {
+  const L = dimLabels(p), d = p.dims;
+  if (!catDef(p.category).dimLabels)
+    return `The ${esc(p.name)} measures ${d.l} mm long, ${d.w} mm wide and ${d.h} mm high (${esc(dimsText(p))}).`;
+  const known = ["l", "w"].filter((k) => d[k] != null).map((k) => `its ${L[k === "l" ? 0 : 1].toLowerCase()} is ${d[k]} mm`);
+  return `For the ${esc(p.name)}, ${known.join(" and ")}.${d.h == null ? ` ${esc(L[2])} is to be confirmed with us.` : ""}`;
+};
 const wa = (msg) =>
   `https://wa.me/${C.whatsappNumber}?text=${encodeURIComponent(msg)}`;
 const greet = `Hello ${C.companyName}, `;
@@ -85,6 +103,17 @@ const CATS = {
     intro: [
       `${C.companyName} supplies concrete kerb units for road and landscape edging from ${C.locationLine}. Each kerb is listed with its exact length, width and height in millimetres.`,
       "Kerbs are used to edge roads, driveways and paved areas. Please confirm the right kerb for your project with us before ordering.",
+    ],
+  },
+  culverts: {
+    slug: "culverts",
+    nav: "Culverts",
+    short: "Culverts",
+    title: "Concrete Culverts in Thika, Kenya | Ashland Concrete Systems",
+    h1: "Concrete culverts in Thika, Kenya",
+    intro: [
+      `${C.companyName} supplies precast concrete culverts from ${C.locationLine}. Each culvert is listed with its length and internal diameter in millimetres.`,
+      "The range has three sizes, 450, 600 and 900 mm internal diameter, each 1 metre long. Wall thickness and other specifications are being confirmed. Please confirm the right culvert for your site and drainage requirements with us before ordering.",
     ],
   },
 };
@@ -175,7 +204,7 @@ ${body}
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div><a class="footer-logo" href="/" aria-label="Home"><img src="/assets/logo/ashland-logo.webp" alt="Ashland Concrete Systems Ltd" width="900" height="604" loading="lazy"></a>
-      <p>Concrete paving, hollow blocks and kerbs from Thika, Kenya.</p></div>
+      <p>Concrete paving, hollow blocks, kerbs and culverts from Thika, Kenya.</p></div>
     <div><h2>Products</h2><ul>${catIds.map((id) => `<li><a href="${catUrl(id)}">${esc(catInfo(id).nav)}</a></li>`).join("")}<li><a href="/quantity-calculator/">Quantity calculator</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
     <div><h2>Company</h2><ul><li><a href="/#about">About Us</a></li><li><a href="/#contact">Contact</a></li><li><a href="/careers/">Careers</a></li><li><a href="/privacy.html">Privacy notice</a></li><li><a href="/assets/Ashland-Product-Catalogue.pdf" download="Ashland-Product-Catalogue.pdf">Product catalogue (PDF)</a></li></ul></div>
     <div><h2>Reach us</h2><p>${esc(C.locationLine)}<br>${esc(C.postalLine)}</p>
@@ -212,7 +241,7 @@ function card(p, i = 0) {
   const d = p.dims;
   return `<article class="card">
 <a class="card-media" href="${prodUrl(p)}" aria-label="View ${esc(p.name)}"><img src="${asset(p.image)}" alt="${esc(p.alt || p.name)}" ${i > 1 ? 'loading="lazy"' : ""} width="600" height="450"></a>
-<div class="dims" role="group" aria-label="Dimensions in millimetres"><span><b>${d.l}</b>Length</span><span><b>${d.w}</b>Width</span><span><b>${d.h}</b>Height <i>mm</i></span></div>
+${dimStrip(p)}
 <div class="card-body"><h3><a class="card-link" href="${prodUrl(p)}">${esc(p.name)}</a></h3><p>${esc(p.description)}</p>
 <div class="card-actions"><a class="btn btn-wa" target="_blank" rel="noopener" href="${waProduct(p)}">Enquire on WhatsApp</a><a class="btn btn-ghost-dark" href="${prodUrl(p)}">View details</a></div></div></article>`;
 }
@@ -239,7 +268,7 @@ for (const id of catIds) {
     list = P.filter((p) => p.category === id),
     url = catUrl(id);
   const desc = trunc(
-    `${info.short} from ${C.companyName}, Thika, Kenya. ${list.length} product${list.length > 1 ? "s" : ""} with exact sizes in mm. Request a quotation on WhatsApp.`,
+    `${info.short} from ${C.companyName}, Thika, Kenya. ${list.length} product${list.length > 1 ? "s" : ""} with ${catDef(id).dimLabels ? "" : "exact "}sizes in mm. Request a quotation on WhatsApp.`,
   );
   const bc = [
     ["Home", "/"],
@@ -316,34 +345,26 @@ for (const p of P) {
               image: [abs(asset(p.image)), abs(asset(p.inUseImage))],
               category: info.nav,
               brand: { "@type": "Brand", name: "Ashland" },
-              depth: {
-                "@type": "QuantitativeValue",
-                value: d.l,
-                unitCode: "MMT",
-              },
-              width: {
-                "@type": "QuantitativeValue",
-                value: d.w,
-                unitCode: "MMT",
-              },
-              height: {
-                "@type": "QuantitativeValue",
-                value: d.h,
-                unitCode: "MMT",
-              },
+              ...(catDef(p.category).dimLabels || [d.l, d.w, d.h].some((v) => v == null)
+                ? {}
+                : {
+                    depth: { "@type": "QuantitativeValue", value: d.l, unitCode: "MMT" },
+                    width: { "@type": "QuantitativeValue", value: d.w, unitCode: "MMT" },
+                    height: { "@type": "QuantitativeValue", value: d.h, unitCode: "MMT" },
+                  }),
             },
           ]
         : [],
       body: `<section class="page-hero compact"><div class="wrap">${crumbs(bc)}</div></section>
 <section class="section product-page"><div class="wrap pp-grid">
 <div class="pp-gallery"><img class="pp-main" src="${asset(p.image)}" alt="${esc(p.alt || p.name)}" width="800" height="600">
-<figure><img src="${asset(p.inUseImage)}" alt="Illustrative image of ${esc(p.name)} in use" loading="lazy"><figcaption>Illustrative image of ${esc(p.name)} in use.</figcaption></figure></div>
+<figure><img src="${asset(p.inUseImage)}" alt="${esc(p.inUseAlt || `Illustrative image of ${p.name} in use`)}" loading="lazy"><figcaption>Illustrative image of ${esc(p.name)} in use.</figcaption></figure></div>
 <div class="pp-info"><h1>${esc(p.name)}</h1><p class="lead">${esc(p.description)}</p>
-<div class="dims" role="group" aria-label="Dimensions in millimetres"><span><b>${d.l}</b>Length</span><span><b>${d.w}</b>Width</span><span><b>${d.h}</b>Height <i>mm</i></span></div>
-<p>The ${esc(p.name)} measures ${d.l} mm long, ${d.w} mm wide and ${d.h} mm high (${esc(dimsText(p))}).</p>
+${dimStrip(p)}
+<p>${dimSentence(p)}</p>
 <table class="spec"><caption class="sr-only">Specifications for ${esc(p.name)}</caption><tbody>
 <tr><th scope="row">Product</th><td>${esc(p.name)}</td></tr><tr><th scope="row">Category</th><td><a href="${catUrl(p.category)}">${esc(info.nav)}</a></td></tr>
-<tr><th scope="row">Length</th><td>${d.l} mm</td></tr><tr><th scope="row">Width</th><td>${d.w} mm</td></tr><tr><th scope="row">Height</th><td>${d.h} mm</td></tr></tbody></table>
+${["l", "w", "h"].map((k, i) => `<tr><th scope="row">${esc(dimLabels(p)[i])}</th><td>${d[k] == null ? "To be confirmed" : d[k] + " mm"}</td></tr>`).join("")}</tbody></table>
 <div class="pp-actions"><a class="btn btn-wa" target="_blank" rel="noopener" href="${waProduct(p)}">Enquire on WhatsApp</a><a class="btn btn-primary" href="/#quote">Request a quote</a><a class="btn btn-ghost-dark" href="/quantity-calculator/?product=${p.id}">Estimate quantity</a></div>
 <p class="note">Prices are by quotation. Please confirm with us that this product suits your project before ordering. Supplied from ${esc(C.locationLine)}.</p></div></div></section>
 ${related.length ? `<section class="section section-alt"><div class="wrap"><h2>Other ${esc(info.short.toLowerCase())}</h2><div class="grid">${related.map(card).join("\n")}</div></div></section>` : ""}`,
@@ -359,7 +380,7 @@ const FAQ = [
   ],
   [
     "What do the dimensions mean?",
-    "Every size is given as length × width × height in millimetres. For paving blocks the height is the thickness of the block.",
+    "Every size is given in millimetres. For most products this is length × width × height, and for paving blocks the height is the thickness of the block. For culverts we show length, internal diameter and wall thickness; where wall thickness shows TBC, it is being confirmed, so ask us.",
   ],
   [
     "Does the quote form send my details automatically?",
@@ -374,8 +395,8 @@ const FAQ = [
     "Tell us what you are building and where when you enquire, and we will help you confirm the right product.",
   ],
   [
-    "How many blocks, pavers or kerbs do I need?",
-    "Use the quantity calculator for an estimate from your area, wall size or kerb length. It is an estimate only, so confirm the final quantity with us.",
+    "How many blocks, pavers, kerbs or culverts do I need?",
+    "Use the quantity calculator for an estimate from your area, wall size, kerb length or culvert run length. It is an estimate only, so confirm the final quantity with us.",
   ],
   [
     "Where are you located?",
@@ -421,9 +442,9 @@ const FAQ = [
 /* ---------- calculator ---------- */
 {
   const url = "/quantity-calculator/",
-    title = "Cabro, Hollow Block & Kerb Quantity Calculator | Ashland Concrete",
+    title = "Cabro, Hollow Block, Kerb & Culvert Quantity Calculator | Ashland Concrete",
     desc =
-      "Estimate how many cabro pavers, hollow blocks or kerb stones you need from your area, wall size or kerb length, then send the estimate to Ashland on WhatsApp.";
+      "Estimate how many cabro pavers, hollow blocks, kerb stones or culvert pipes you need from your area, wall size or run length, then send the estimate to Ashland on WhatsApp.";
   const num = (id, label, extra = "") =>
     `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="number" inputmode="decimal" min="0" step="any" ${extra}></div>`;
   write(
@@ -441,12 +462,12 @@ const FAQ = [
 <form id="calc" novalidate><div class="field"><label for="c-product">Product</label><select id="c-product"></select></div>
 <div data-mode="area"><p class="hint">Enter the total area, or length and width.</p>${num("c-area", "Total area (m²)")}<div class="row">${num("c-len", "Length (m)")}${num("c-wid", "Width (m)")}</div></div>
 <div data-mode="wall" hidden><p class="hint">Enter the wall length and height. Block face area is length × height.</p><div class="row">${num("c-wlen", "Wall length (m)")}${num("c-wht", "Wall height (m)")}</div>${num("c-open", "Openings to deduct (m²), optional")}</div>
-<div data-mode="run" hidden><p class="hint">Enter the total length of kerb needed.</p>${num("c-run", "Kerb run length (m)")}</div>
+<div data-mode="run" hidden><p class="hint" id="c-run-hint">Enter the total length of kerb needed.</p>${num("c-run", "Kerb run length (m)")}</div>
 ${num("c-allow", "Allowance for cuts and breakages (%)", 'value="5" max="30"')}
 <button class="btn btn-primary btn-block" type="submit">Calculate</button></form>
 <div><div class="result" id="c-result" role="status" aria-live="polite" tabindex="-1"><p class="muted">Your estimate will appear here.</p></div>
-<div class="prose small"><h2>How this is calculated</h2><p>Paving: area ÷ (block length × width). Hollow blocks: wall area ÷ (block length × height). Kerbs: run length ÷ kerb length. The allowance is added on top and the result is rounded up.</p>
-<p>This is an estimate only. It uses the product's stated size and does not account for joint widths, laying pattern, mortar or site conditions. Please confirm your final quantity with us.</p></div></div>
+<div class="prose small"><h2>How this is calculated</h2><p>Paving: area ÷ (block length × width). Hollow blocks: wall area ÷ (block length × height). Kerbs and culverts: run length ÷ piece length. The allowance is added on top and the result is rounded up.</p>
+<p>This is an estimate only. It uses the product's stated size and does not account for joint widths, laying pattern, mortar or site conditions. For culverts it counts pipes only and does not include fittings, bedding or joints. Please confirm your final quantity with us.</p></div></div>
 </div><noscript><p class="wrap">The calculator needs JavaScript. Please call ${esc(C.phoneDisplay)}.</p></noscript></section>`,
     }),
   );

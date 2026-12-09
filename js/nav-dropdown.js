@@ -14,6 +14,7 @@
     paving: "cabro-pavers",
     blocks: "hollow-blocks",
     kerbs: "kerb-stones",
+    culverts: "culverts",
   }; // must match tools/build_pages.mjs
   var onHome =
     location.pathname === "/" || /\/index\.html$/.test(location.pathname);
@@ -52,12 +53,10 @@
               '/"><span class="dd-name">' +
               esc(p.name) +
               '</span><span class="dd-dims">' +
-              p.dims.l +
-              " × " +
-              p.dims.w +
-              " × " +
-              p.dims.h +
-              " mm</span></a>"
+              (window.AshlandWA
+                ? window.AshlandWA.formatDims(p)
+                : p.dims.l + " × " + p.dims.w + (p.dims.h == null ? "" : " × " + p.dims.h) + " mm") +
+              "</span></a>"
             );
           })
           .join("") +
