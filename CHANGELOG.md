@@ -5,7 +5,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 ## [Unreleased] — production-readiness work (November 2026)
 
 ### Added
-- Culverts category (`culverts`) with Ashland Culvert 450, 600 and 900. Wall thickness is not yet confirmed (`h: null`, shown as "TBC"). Categories can now set `dimLabels` to relabel the three dimensions, and product structured data omits spatial dimensions for those categories.
+- Culverts category (`culverts`) with Ashland Culvert 450, 600 and 900. Culverts show only internal diameter and length (wall thickness is not shown). Categories can now set `dimLabels` and `dimKeys` to choose and relabel the dimensions shown, and product structured data omits spatial dimensions for those categories.
 - Documentation: `README.md`, `docs/content-guide.md`, `docs/runbook.md`, `docs/domain-migration-checklist.md`, `docs/seo-launch-checklist.md`, `docs/handover.md` and architecture decision records in `docs/decisions/`.
 - Careers page (`/careers/`) built from `js/jobs.js` (each post can be published or hidden), with a pre-registration form that uses WhatsApp, or the server when lead capture is on.
 - Optional lead capture to Zoho CRM: `api/lead.js`, `lib/zoho-lead.js`, and a Cloudflare Pages copy in `functions/api/lead.js`. Switched off by default (`leadCapture` in `js/config.js`).

@@ -39,7 +39,7 @@ If something looks broken, go to the repository, click **Commits**, open your co
 
 Rules:
 - `id`: lowercase letters, numbers and dashes only, **different from every other product**. It becomes the web address (`/products/cabro-100/`). Never change it later.
-- `category`: must be exactly `paving`, `blocks`, `kerbs` or `culverts`. Culverts show "Length / Internal diameter / Wall thickness" labels (set by `dimLabels` in `ASHLAND_CATEGORIES`) and a `null` value shows as "TBC". Any other new category works but gets generic wording: ask a developer.
+- `category`: must be exactly `paving`, `blocks`, `kerbs` or `culverts`. Culverts show only "Internal diameter / Length" (set by `dimKeys` and `dimLabels` in `ASHLAND_CATEGORIES`); their `h` stays `null` and is not shown. Any other new category works but gets generic wording: ask a developer.
 - `dims`: numbers only (or `null` for a value not yet confirmed, shown as "TBC"), in millimetres: `l` length, `w` width, `h` height. Decimals are allowed (`112.5`).
 - `image` and `inUseImage`: the path must match the uploaded file name exactly, including capitals and the ending (`.webp`).
 - `shownIn`: a short sentence that customers see in the product pop-up on the home page. Write it for customers.

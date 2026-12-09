@@ -163,7 +163,7 @@ window.ASHLAND_CATEGORIES = [
   { id: "paving", label: "Cabro & paving" },
   { id: "blocks", label: "Hollow blocks" },
   { id: "kerbs", label: "Kerbs" },
-  { id: "culverts", label: "Culverts", dimLabels: ["Length", "Internal diameter", "Wall thickness"] }
+  { id: "culverts", label: "Culverts", dimKeys: ["w", "l"], dimLabels: ["Internal diameter", "Length"] }
 ];
 
 window.cm_PRODUCTS = window.ASHLAND_PRODUCTS;

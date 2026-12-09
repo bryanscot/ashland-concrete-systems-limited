@@ -31,23 +31,24 @@ const esc = (s) =>
       ],
   );
 const catDef = (id) => CATLIST.find((c) => c.id === id) || {};
+const dimKeys = (p) => catDef(p.category).dimKeys || ["l", "w", "h"];
 const dimLabels = (p) => catDef(p.category).dimLabels || ["Length", "Width", "Height"];
 const dimVal = (p, k) => (p.dims[k] == null ? "TBC" : p.dims[k]);
 const dimsText = (p) => {
   const L = catDef(p.category).dimLabels, d = p.dims;
   if (!L) return `${d.l} × ${d.w} × ${d.h} mm`;
-  return ["l", "w", "h"].map((k, i) => (d[k] == null ? null : `${d[k]} mm ${L[i].toLowerCase()}`)).filter(Boolean).join(" × ");
+  return dimKeys(p).map((k, i) => (d[k] == null ? null : `${d[k]} mm ${L[i].toLowerCase()}`)).filter(Boolean).join(" × ");
 };
 const dimStrip = (p) => {
-  const L = dimLabels(p);
-  return `<div class="dims" role="group" aria-label="Dimensions in millimetres"><span><b>${dimVal(p, "l")}</b>${esc(L[0])}</span><span><b>${dimVal(p, "w")}</b>${esc(L[1])}</span><span><b>${dimVal(p, "h")}</b>${esc(L[2])} <i>mm</i></span></div>`;
+  const L = dimLabels(p), K = dimKeys(p);
+  return `<div class="dims"${K.length === 2 ? ' style="grid-template-columns:repeat(2,1fr)"' : ""} role="group" aria-label="Dimensions in millimetres">${K.map((k, i) => `<span><b>${dimVal(p, k)}</b>${esc(L[i])}${i === K.length - 1 ? " <i>mm</i>" : ""}</span>`).join("")}</div>`;
 };
 const dimSentence = (p) => {
-  const L = dimLabels(p), d = p.dims;
+  const L = dimLabels(p), d = p.dims, K = dimKeys(p);
   if (!catDef(p.category).dimLabels)
     return `The ${esc(p.name)} measures ${d.l} mm long, ${d.w} mm wide and ${d.h} mm high (${esc(dimsText(p))}).`;
-  const known = ["l", "w"].filter((k) => d[k] != null).map((k) => `its ${L[k === "l" ? 0 : 1].toLowerCase()} is ${d[k]} mm`);
-  return `For the ${esc(p.name)}, ${known.join(" and ")}.${d.h == null ? ` ${esc(L[2])} is to be confirmed with us.` : ""}`;
+  const parts = K.map((k, i) => (d[k] == null ? null : `its ${L[i].toLowerCase()} is ${d[k]} mm`)).filter(Boolean);
+  return `For the ${esc(p.name)}, ${parts.join(" and ")}.`;
 };
 const wa = (msg) =>
   `https://wa.me/${C.whatsappNumber}?text=${encodeURIComponent(msg)}`;
@@ -113,7 +114,7 @@ const CATS = {
     h1: "Concrete culverts in Thika, Kenya",
     intro: [
       `${C.companyName} supplies precast concrete culverts from ${C.locationLine}. Each culvert is listed with its length and internal diameter in millimetres.`,
-      "The range has three sizes, 450, 600 and 900 mm internal diameter, each 1 metre long. Wall thickness and other specifications are being confirmed. Please confirm the right culvert for your site and drainage requirements with us before ordering.",
+      "The range has three sizes, 450, 600 and 900 mm internal diameter, each 1 metre long. Please confirm the right culvert for your site and drainage requirements, and any other specifications, with us before ordering.",
     ],
   },
 };
@@ -364,7 +365,7 @@ ${dimStrip(p)}
 <p>${dimSentence(p)}</p>
 <table class="spec"><caption class="sr-only">Specifications for ${esc(p.name)}</caption><tbody>
 <tr><th scope="row">Product</th><td>${esc(p.name)}</td></tr><tr><th scope="row">Category</th><td><a href="${catUrl(p.category)}">${esc(info.nav)}</a></td></tr>
-${["l", "w", "h"].map((k, i) => `<tr><th scope="row">${esc(dimLabels(p)[i])}</th><td>${d[k] == null ? "To be confirmed" : d[k] + " mm"}</td></tr>`).join("")}</tbody></table>
+${dimKeys(p).map((k, i) => `<tr><th scope="row">${esc(dimLabels(p)[i])}</th><td>${d[k] == null ? "To be confirmed" : d[k] + " mm"}</td></tr>`).join("")}</tbody></table>
 <div class="pp-actions"><a class="btn btn-wa" target="_blank" rel="noopener" href="${waProduct(p)}">Enquire on WhatsApp</a><a class="btn btn-primary" href="/#quote">Request a quote</a><a class="btn btn-ghost-dark" href="/quantity-calculator/?product=${p.id}">Estimate quantity</a></div>
 <p class="note">Prices are by quotation. Please confirm with us that this product suits your project before ordering. Supplied from ${esc(C.locationLine)}.</p></div></div></section>
 ${related.length ? `<section class="section section-alt"><div class="wrap"><h2>Other ${esc(info.short.toLowerCase())}</h2><div class="grid">${related.map(card).join("\n")}</div></div></section>` : ""}`,
@@ -380,7 +381,7 @@ const FAQ = [
   ],
   [
     "What do the dimensions mean?",
-    "Every size is given in millimetres. For most products this is length × width × height, and for paving blocks the height is the thickness of the block. For culverts we show length, internal diameter and wall thickness; where wall thickness shows TBC, it is being confirmed, so ask us.",
+    "Every size is given in millimetres. For most products this is length × width × height, and for paving blocks the height is the thickness of the block. For culverts we show internal diameter and length.",
   ],
   [
     "Does the quote form send my details automatically?",

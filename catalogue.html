@@ -77,13 +77,13 @@ table.sum tr:nth-child(even) td{background:var(--alt)}
   var fmt = function (n) { return String(n); };
   var byCat = function (id) { return P.filter(function (p) { return p.category === id; }); };
   var catLabel = {}; cats.forEach(function (c) { catLabel[c.id] = c.label; });
-  var catIntro = { paving: "Concrete paving blocks and pavers.", blocks: "Three-cell hollow concrete blocks in different widths.", kerbs: "Concrete kerb units for road and landscape edging.", culverts: "Precast concrete culverts, 1 m long, in 450, 600 and 900 mm internal diameters. Wall thickness and other specifications are to be confirmed; confirm with us." };
+  var catIntro = { paving: "Concrete paving blocks and pavers.", blocks: "Three-cell hollow concrete blocks in different widths.", kerbs: "Concrete kerb units for road and landscape edging.", culverts: "Precast concrete culverts, 1 m long, in 450, 600 and 900 mm internal diameters. Please confirm other specifications with us." };
 
   function row(p) {
-    var d = p.dims, L = WA.dimLabels(p);
+    var d = p.dims, L = WA.dimLabels(p), K = WA.dimKeys(p);
     return '<article class="product"><div class="pic"><img src="' + esc(p.image) + '" alt="' + esc(p.alt || p.name) + '"></div>' +
       '<div class="info"><h3>' + esc(p.name) + '</h3>' +
-      '<div class="dims"><span><b>' + fmt(WA.dimVal(p, "l")) + '</b>' + esc(L[0]).toUpperCase() + ' (mm)</span><span><b>' + fmt(WA.dimVal(p, "w")) + '</b>' + esc(L[1]).toUpperCase() + ' (mm)</span><span><b>' + fmt(WA.dimVal(p, "h")) + '</b>' + esc(L[2]).toUpperCase() + ' (mm)</span></div>' +
+      '<div class="dims"' + (K.length === 2 ? ' style="grid-template-columns:repeat(2,1fr)"' : '') + '>' + K.map(function (k, i) { return '<span><b>' + fmt(WA.dimVal(p, k)) + '</b>' + esc(L[i]).toUpperCase() + ' (mm)</span>'; }).join("") + '</div>' +
       '<p>' + esc(p.description) + '</p>' +
       '<a href="' + WA.whatsappLink(WA.productMessage(p)) + '">Enquire on WhatsApp →</a></div></article>';
   }
@@ -112,7 +112,7 @@ table.sum tr:nth-child(even) td{background:var(--alt)}
     '<tr><td>2</td><td>Tap <b>Enquire on WhatsApp</b> on the product, or message us on WhatsApp / call <b>' + esc(C.phoneDisplay) + '</b>.</td></tr>' +
     '<tr><td>3</td><td>Tell us the quantity you need and your project location.</td></tr>' +
     '<tr><td>4</td><td>We reply with a quotation and availability.</td></tr></tbody></table>' +
-    '<p class="note">Notes: dimensions are in millimetres (length × width × height; culverts show length, internal diameter and wall thickness, where TBC means to be confirmed). Product images are for illustration. Prices are by quotation. Please confirm with us that a product is suitable for your project before ordering.</p>' +
+    '<p class="note">Notes: dimensions are in millimetres (length × width × height; culverts show internal diameter and length). Product images are for illustration. Prices are by quotation. Please confirm with us that a product is suitable for your project before ordering.</p>' +
     '<p class="foot"><b>' + esc(C.companyName) + '</b><br>' + esc(C.locationLine) + ' · ' + esc(C.postalLine) + '<br>Telephone: ' + esc(C.phoneDisplay) + '</p></section>';
 
   document.getElementById("catalogue").innerHTML = html;
