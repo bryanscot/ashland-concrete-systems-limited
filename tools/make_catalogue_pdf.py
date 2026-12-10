@@ -16,6 +16,7 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={"width": 1200, "height": 900})
     page.goto(url, wait_until="networkidle")
     page.wait_for_selector(".product")
+    page.wait_for_function("window.__catalogueReady === true", timeout=60000)
     broken = page.evaluate("[...document.images].filter(i => !i.complete || i.naturalWidth === 0).map(i => i.getAttribute('src'))")
     if broken:
         raise SystemExit(f"Broken images in catalogue: {broken}")
