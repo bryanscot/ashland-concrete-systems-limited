@@ -116,6 +116,28 @@ table.sum tr:nth-child(even) td{background:var(--alt)}
     '<p class="foot"><b>' + esc(C.companyName) + '</b><br>' + esc(C.locationLine) + ' · ' + esc(C.postalLine) + '<br>Telephone: ' + esc(C.phoneDisplay) + '</p></section>';
 
   document.getElementById("catalogue").innerHTML = html;
+
+  /* Keep the PDF light: Chromium stores WebP photos in PDFs almost uncompressed, so re-encode each one as a small JPEG first. */
+  function shrink(img) {
+    return new Promise(function (done) {
+      function encode() {
+        try {
+          var banner = img.classList.contains("banner"), max = banner ? 1400 : 700;
+          var s = Math.min(1, max / img.naturalWidth), w = Math.round(img.naturalWidth * s), h = Math.round(img.naturalHeight * s);
+          var c = document.createElement("canvas"); c.width = w; c.height = h;
+          var x = c.getContext("2d"); x.fillStyle = banner ? "#ffffff" : "#f3f5f9"; x.fillRect(0, 0, w, h);
+          x.imageSmoothingQuality = "high"; x.drawImage(img, 0, 0, w, h);
+          var url = c.toDataURL("image/jpeg", 0.8);
+          img.onload = img.onerror = function () { done(); };
+          img.src = url;
+        } catch (e) { done(); }
+      }
+      if (img.complete) { if (img.naturalWidth) encode(); else done(); }
+      else { img.onload = encode; img.onerror = function () { done(); }; }
+    });
+  }
+  var photos = Array.prototype.filter.call(document.querySelectorAll("#catalogue img"), function (i) { return /\.webp(\?|$)/i.test(i.getAttribute("src") || ""); });
+  Promise.all(photos.map(shrink)).then(function () { window.__catalogueReady = true; });
 })();
 </script>
 </body>
