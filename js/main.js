@@ -225,7 +225,7 @@
       fieldError("phone", "Please enter a valid phone number, e.g. 0712 345 678."); ok = false; first = first || form.phone;
     } else fieldError("phone");
     if (first && focusFirst) first.focus();
-    return ok;
+    return ok; 
   }
   form.addEventListener("submit", e => {
     e.preventDefault();
