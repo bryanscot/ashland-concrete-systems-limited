@@ -156,6 +156,30 @@ window.ASHLAND_PRODUCTS = [
     description: "Precast concrete culvert, 1000 mm long with a 900 mm internal diameter.",
     shownIn: "Used to carry water under roads, driveways and access points; confirm your site and drainage requirements with us.",
   },
+  {
+    id: "shallow-drain",
+    name: "Ashland Shallow Drain",
+    category: "drainage",
+    dims: { l: 610, w: 420, h: 130 }, // UNKNOWN: supply length, width and height in mm
+    image: "assets/images/ashland-shallow-drain-block.webp",
+    inUseImage: "assets/images/ashland-shallow-drain-inuse.webp", // TODO: replace with a site photo
+    alt: "Ashland Shallow Drain, a precast concrete drain with a shallow curved channel and flat edges",
+    inUseAlt: "Ashland Shallow Drain product photo",
+    description: "Precast concrete drain with a shallow, curved channel profile.",
+    shownIn: "Product photo only for now. Please confirm your site and drainage requirements with us.",
+  },
+  {
+    id: "ibd",
+    name: "Ashland Inverted Block Drain (IBD)",
+    category: "drainage",
+    dims: { l: 610, w: 470, h: 240 }, // UNKNOWN: supply length, width and height in mm
+    image: "assets/images/ashland-ibd-block.webp",
+    inUseImage: "assets/images/ashland-ibd-inuse.webp", // TODO: replace with a site photo
+    alt: "Ashland Inverted Block Drain (IBD), a precast concrete channel unit with a half-round trough, stepped top edges and a rectangular opening in the end face",
+    inUseAlt: "Ashland Inverted Block Drain (IBD) product photo",
+    description: "Precast concrete channel unit with a half-round trough, stepped top edges and a rectangular opening in the end face.",
+    shownIn: "Product photo only for now. Please confirm your site and drainage requirements with us.",
+  },
 ];
 
 window.ASHLAND_CATEGORIES = [
@@ -163,7 +187,8 @@ window.ASHLAND_CATEGORIES = [
   { id: "paving", label: "Cabro & paving" },
   { id: "blocks", label: "Hollow blocks" },
   { id: "kerbs", label: "Kerbs" },
-  { id: "culverts", label: "Culverts", dimKeys: ["w", "l"], dimLabels: ["Internal diameter", "Length"] }
+  { id: "culverts", label: "Culverts", dimKeys: ["w", "l"], dimLabels: ["Internal diameter", "Length"] },
+  { id: "drainage", label: "Drainage" }
 ];
 
 window.cm_PRODUCTS = window.ASHLAND_PRODUCTS;

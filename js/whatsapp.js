@@ -9,13 +9,17 @@
   function dimVal(p, k) { return p.dims[k] == null ? "TBC" : p.dims[k]; }
   function formatDims(p) {
     const d = p.dims, L = cat(p).dimLabels;
-    if (!L) return d.l + " × " + d.w + " × " + d.h + " mm";
+    if (!L) {
+      const v = [d.l, d.w, d.h];
+      return v.every(function (x) { return x == null; }) ? "" : v.map(function (x) { return x == null ? "TBC" : x; }).join(" × ") + " mm";
+    }
     return dimKeys(p).map(function (k, i) {
       return d[k] == null ? null : d[k] + " mm " + L[i].toLowerCase();
     }).filter(Boolean).join(" × ");
   }
   function productLabel(p) {
-    return p.name + " (" + formatDims(p) + ")";
+    const s = formatDims(p);
+    return s ? p.name + " (" + s + ")" : p.name;
   }
   function whatsappLink(message) {
     return "https://wa.me/" + C.whatsappNumber + "?text=" + encodeURIComponent(message);

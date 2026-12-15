@@ -36,7 +36,7 @@ const dimLabels = (p) => catDef(p.category).dimLabels || ["Length", "Width", "He
 const dimVal = (p, k) => (p.dims[k] == null ? "TBC" : p.dims[k]);
 const dimsText = (p) => {
   const L = catDef(p.category).dimLabels, d = p.dims;
-  if (!L) return `${d.l} × ${d.w} × ${d.h} mm`;
+  if (!L) return [d.l, d.w, d.h].every((v) => v == null) ? "" : `${[d.l, d.w, d.h].map((v) => (v == null ? "TBC" : v)).join(" × ")} mm`;
   return dimKeys(p).map((k, i) => (d[k] == null ? null : `${d[k]} mm ${L[i].toLowerCase()}`)).filter(Boolean).join(" × ");
 };
 const dimStrip = (p) => {
@@ -45,6 +45,8 @@ const dimStrip = (p) => {
 };
 const dimSentence = (p) => {
   const L = dimLabels(p), d = p.dims, K = dimKeys(p);
+  if (!catDef(p.category).dimLabels && [d.l, d.w, d.h].some((v) => v == null))
+    return `Sizes for the ${esc(p.name)} (length, width and height) are to be confirmed with us.`;
   if (!catDef(p.category).dimLabels)
     return `The ${esc(p.name)} measures ${d.l} mm long, ${d.w} mm wide and ${d.h} mm high (${esc(dimsText(p))}).`;
   const parts = K.map((k, i) => (d[k] == null ? null : `its ${L[i].toLowerCase()} is ${d[k]} mm`)).filter(Boolean);
@@ -55,7 +57,7 @@ const wa = (msg) =>
 const greet = `Hello ${C.companyName}, `;
 const waProduct = (p) =>
   wa(
-    `${greet}I am interested in ${p.name} (${dimsText(p)}). Kindly provide your current price, availability, and quotation details.`,
+    `${greet}I am interested in ${p.name}${dimsText(p) ? ` (${dimsText(p)})` : ""}. Kindly provide your current price, availability, and quotation details.`,
   );
 const waGeneral = wa(
   `${greet}I would like to enquire about your concrete products and request a quotation.`,
@@ -115,6 +117,17 @@ const CATS = {
     intro: [
       `${C.companyName} supplies precast concrete culverts from ${C.locationLine}. Each culvert is listed with its length and internal diameter in millimetres.`,
       "The range has three sizes, 450, 600 and 900 mm internal diameter, each 1 metre long. Please confirm the right culvert for your site and drainage requirements, and any other specifications, with us before ordering.",
+    ],
+  },
+  drainage: {
+    slug: "drainage",
+    nav: "Drainage",
+    short: "Drainage products",
+    title: "Concrete Drainage Products in Thika, Kenya | Ashland Concrete Systems",
+    h1: "Concrete drainage products in Thika, Kenya",
+    intro: [
+      `${C.companyName} supplies precast concrete drainage products from ${C.locationLine}. Each product is listed with its length, width and height in millimetres once confirmed.`,
+      "Sizes for these products are still being confirmed. Please confirm the right product for your site and drainage requirements with us before ordering.",
     ],
   },
 };
@@ -205,7 +218,7 @@ ${body}
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div><a class="footer-logo" href="/" aria-label="Home"><img src="/assets/logo/ashland-logo.webp" alt="Ashland Concrete Systems Ltd" width="900" height="604" loading="lazy"></a>
-      <p>Concrete paving, hollow blocks, kerbs and culverts from Thika, Kenya.</p></div>
+      <p>Concrete paving, hollow blocks, kerbs, culverts and drainage products from Thika, Kenya.</p></div>
     <div><h2>Products</h2><ul>${catIds.map((id) => `<li><a href="${catUrl(id)}">${esc(catInfo(id).nav)}</a></li>`).join("")}<li><a href="/quantity-calculator/">Quantity calculator</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
     <div><h2>Company</h2><ul><li><a href="/#about">About Us</a></li><li><a href="/#contact">Contact</a></li><li><a href="/careers/">Careers</a></li><li><a href="/privacy.html">Privacy notice</a></li><li><a href="/assets/Ashland-Product-Catalogue.pdf" download="Ashland-Product-Catalogue.pdf">Product catalogue (PDF)</a></li></ul></div>
     <div><h2>Reach us</h2><p>${esc(C.locationLine)}<br>${esc(C.postalLine)}</p>
@@ -269,7 +282,7 @@ for (const id of catIds) {
     list = P.filter((p) => p.category === id),
     url = catUrl(id);
   const desc = trunc(
-    `${info.short} from ${C.companyName}, Thika, Kenya. ${list.length} product${list.length > 1 ? "s" : ""} with ${catDef(id).dimLabels ? "" : "exact "}sizes in mm. Request a quotation on WhatsApp.`,
+    `${info.short} from ${C.companyName}, Thika, Kenya. ${list.length} product${list.length > 1 ? "s" : ""} with ${catDef(id).dimLabels || list.some((p) => [p.dims.l, p.dims.w, p.dims.h].some((v) => v == null)) ? "" : "exact "}sizes in mm. Request a quotation on WhatsApp.`,
   );
   const bc = [
     ["Home", "/"],
@@ -321,9 +334,9 @@ for (const p of P) {
     [info.nav, catUrl(p.category)],
     [p.name, null],
   ];
-  const title = `${p.name} – ${dimsText(p)} | ${info.short} in Thika`;
+  const title = `${p.name}${dimsText(p) ? ` – ${dimsText(p)}` : ""} | ${info.short} in Thika`;
   const desc = trunc(
-    `${p.name}, ${dimsText(p)}. ${p.description} Thika, Kenya – request a quotation on WhatsApp.`,
+    `${p.name}${dimsText(p) ? `, ${dimsText(p)}` : ""}. ${p.description} Thika, Kenya – request a quotation on WhatsApp.`,
   );
   const related = P.filter(
     (o) => o.category === p.category && o.id !== p.id,
