@@ -5,6 +5,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 ## [Unreleased] — production-readiness work (November 2026)
 
 ### Added
+- Drainage category with Ashland Shallow Drain and Ashland IBD. Sizes are not yet confirmed (`null`, shown as "TBC"); product photos are reused as in-use images until site photos exist.
 - Culverts category (`culverts`) with Ashland Culvert 450, 600 and 900. Culverts show only internal diameter and length (wall thickness is not shown). Categories can now set `dimLabels` and `dimKeys` to choose and relabel the dimensions shown, and product structured data omits spatial dimensions for those categories.
 - Documentation: `README.md`, `docs/content-guide.md`, `docs/runbook.md`, `docs/domain-migration-checklist.md`, `docs/seo-launch-checklist.md`, `docs/handover.md` and architecture decision records in `docs/decisions/`.
 - Careers page (`/careers/`) built from `js/jobs.js` (each post can be published or hidden), with a pre-registration form that uses WhatsApp, or the server when lead capture is on.

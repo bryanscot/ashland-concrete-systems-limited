@@ -124,7 +124,7 @@
   function mode(p) {
     return p.category === "blocks"
       ? "wall"
-      : p.category === "kerbs" || p.category === "culverts"
+      : p.category === "kerbs" || p.category === "culverts" || p.category === "drainage"
         ? "run"
         : "area";
   }
@@ -133,11 +133,12 @@
     form.querySelectorAll("[data-mode]").forEach(function (el) {
       el.hidden = el.dataset.mode !== m;
     });
-    var cul = product().category === "culverts",
+    var cat = product().category,
+      nm = cat === "culverts" ? "Culvert" : cat === "drainage" ? "Drain" : "Kerb",
       rl = document.querySelector('label[for="c-run"]'),
       rh = $("c-run-hint");
-    if (rl) rl.textContent = cul ? "Culvert run length (m)" : "Kerb run length (m)";
-    if (rh) rh.textContent = cul ? "Enter the total length of culvert run needed." : "Enter the total length of kerb needed.";
+    if (rl) rl.textContent = nm + " run length (m)";
+    if (rh) rh.textContent = "Enter the total length of " + nm.toLowerCase() + (cat === "culverts" ? " run" : "") + " needed.";
     out.innerHTML = '<p class="muted">Your estimate will appear here.</p>';
   }
   sel.addEventListener("change", syncMode);
@@ -166,8 +167,9 @@
       basisText;
     var allow = Math.min(Math.max(n("c-allow"), 0), 30);
     var cul = p.category === "culverts",
-      noun = cul ? "culvert pipe" : "kerb",
-      pw = cul ? "culvert pipes" : "pieces";
+      dr = p.category === "drainage",
+      noun = cul ? "culvert pipe" : dr ? "drain" : "kerb",
+      pw = cul ? "culvert pipes" : dr ? "drain units" : "pieces";
     if (m === "area") {
       qty = n("c-area") > 0 ? n("c-area") : n("c-len") * n("c-wid");
       if (!(qty > 0))
@@ -204,6 +206,7 @@
       qty = n("c-run");
       if (!(qty > 0))
         return error("Please enter the " + noun + " run length in metres.");
+      if (d.l == null) return error("The length of this product is still to be confirmed, so we cannot estimate a quantity yet. Please ask us on WhatsApp.");
       unit = d.l / 1000;
       unitText = "each " + noun + " is " + unit + " m long";
       basisText = fmt(qty) + " m of " + noun;

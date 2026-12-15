@@ -77,7 +77,7 @@ table.sum tr:nth-child(even) td{background:var(--alt)}
   var fmt = function (n) { return String(n); };
   var byCat = function (id) { return P.filter(function (p) { return p.category === id; }); };
   var catLabel = {}; cats.forEach(function (c) { catLabel[c.id] = c.label; });
-  var catIntro = { paving: "Concrete paving blocks and pavers.", blocks: "Three-cell hollow concrete blocks in different widths.", kerbs: "Concrete kerb units for road and landscape edging.", culverts: "Precast concrete culverts, 1 m long, in 450, 600 and 900 mm internal diameters. Please confirm other specifications with us." };
+  var catIntro = { paving: "Concrete paving blocks and pavers.", blocks: "Three-cell hollow concrete blocks in different widths.", kerbs: "Concrete kerb units for road and landscape edging.", culverts: "Precast concrete culverts, 1 m long, in 450, 600 and 900 mm internal diameters. Please confirm other specifications with us.", drainage: "Precast concrete drainage products. Sizes are being confirmed; please confirm with us." };
 
   function row(p) {
     var d = p.dims, L = WA.dimLabels(p), K = WA.dimKeys(p);
@@ -97,7 +97,7 @@ table.sum tr:nth-child(even) td{background:var(--alt)}
     '<p>' + P.length + ' concrete products, each listed with its dimensions in millimetres. Prices are by quotation: tap any <b>Enquire on WhatsApp</b> link, or call <b>' + esc(C.phoneDisplay) + '</b>, and tell us the product, quantity and your project location.</p>' +
     '<table class="sum"><thead><tr><th>Product</th><th>Category</th><th>Size (mm)</th></tr></thead><tbody>' +
     cats.map(function (c) { return byCat(c.id); }).reduce(function (a, b) { return a.concat(b); }, []).map(function (p) {
-      return '<tr><td>' + esc(p.name) + '</td><td>' + esc(catLabel[p.category] || p.category) + '</td><td>' + esc(WA.formatDims(p)) + '</td></tr>'; }).join("") +
+      return '<tr><td>' + esc(p.name) + '</td><td>' + esc(catLabel[p.category] || p.category) + '</td><td>' + esc(WA.formatDims(p) || "To be confirmed") + '</td></tr>'; }).join("") +
     '</tbody></table>';
 
   cats.forEach(function (c) {
@@ -112,7 +112,7 @@ table.sum tr:nth-child(even) td{background:var(--alt)}
     '<tr><td>2</td><td>Tap <b>Enquire on WhatsApp</b> on the product, or message us on WhatsApp / call <b>' + esc(C.phoneDisplay) + '</b>.</td></tr>' +
     '<tr><td>3</td><td>Tell us the quantity you need and your project location.</td></tr>' +
     '<tr><td>4</td><td>We reply with a quotation and availability.</td></tr></tbody></table>' +
-    '<p class="note">Notes: dimensions are in millimetres (length × width × height; culverts show internal diameter and length). Product images are for illustration. Prices are by quotation. Please confirm with us that a product is suitable for your project before ordering.</p>' +
+    '<p class="note">Notes: dimensions are in millimetres (length × width × height; culverts show internal diameter and length; TBC means to be confirmed). Product images are for illustration. Prices are by quotation. Please confirm with us that a product is suitable for your project before ordering.</p>' +
     '<p class="foot"><b>' + esc(C.companyName) + '</b><br>' + esc(C.locationLine) + ' · ' + esc(C.postalLine) + '<br>Telephone: ' + esc(C.phoneDisplay) + '</p></section>';
 
   document.getElementById("catalogue").innerHTML = html;
