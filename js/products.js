@@ -19,7 +19,7 @@ window.ASHLAND_PRODUCTS = [
     category: "blocks",
     dims: { l: 400, w: 150, h: 200 },
     image: "assets/images/ashland-hb-150-block.webp",
-    inUseImage: "assets/images/ashland-hb-300-site.webp",
+    inUseImage: "assets/images/ashland-hb-150-site.webp",
     alt: "Hollow concrete block with three cavities on bare soil",
     description: "Three-cell hollow concrete block in the 150 mm width.",
     shownIn:
@@ -31,7 +31,7 @@ window.ASHLAND_PRODUCTS = [
     category: "blocks",
     dims: { l: 400, w: 230, h: 200 },
     image: "assets/images/ashland-hb-230-block.webp",
-    inUseImage: "assets/images/ashland-hb-300-site.webp",
+    inUseImage: "assets/images/ashland-hb-230-site.webp",
     alt: "Hollow concrete block with three cavities on bare soil",
     description: "Three-cell hollow concrete block in the 230 mm width.",
     shownIn:
