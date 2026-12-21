@@ -55,7 +55,7 @@ window.ASHLAND_PRODUCTS = [
     category: "paving",
     dims: { l: 200, w: 100, h: 60 },
     image: "assets/images/ashland-cabro-60-block.webp",
-    inUseImage: "assets/images/ashland-cabro-60-driveway.webp",
+    inUseImage: "assets/images/ashland-cabro-60-driveway 2.webp",
     alt: "Ashland Cabro 60, a rectangular grey concrete paving block",
     description: "Rectangular concrete paving block, 60 mm thick.",
     shownIn: "Flyer shows the block laid as a driveway in front of a gate.",
