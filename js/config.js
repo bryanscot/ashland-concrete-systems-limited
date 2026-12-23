@@ -4,11 +4,11 @@ window.ASHLAND_CONFIG = {
   phoneDisplay: "0769 872 363",
   phoneTel: "+254769872363", // used for tel: links
   whatsappNumber: "254769872363", // international format, digits only, no "+"
-  locationLine: "Murang'a Industrial Park, Makenji, Thika, Kenya",
+  locationLine: "Murang'a Industrial Park, Makenji, Murang'a, Kenya",
   postalLine: "P.O. Box 7256, Thika, Kenya",
   postalCode: "01000",
   addressLocality: "Murang'a", // used in structured data; keep in step with your postal/physical address wording
-  mapQuery: "Murang'a Industrial Park, Makenji, Thika, Kenya", // used only until a verified pin is set below
+  mapQuery: "Murang'a Industrial Park, Makenji, Murang'a, Kenya", // used only until a verified pin is set below
 
   /* --- Production domain: set once the real domain is live, e.g. "https://www.yourdomain.co.ke" (no trailing slash).
          Canonical tags, social-sharing tags, structured data, sitemap.xml and robots.txt all follow this. --- */

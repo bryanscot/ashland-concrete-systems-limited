@@ -78,8 +78,8 @@ const CATS = {
     nav: "Cabro & paving",
     short: "Cabro pavers",
     title:
-      "Cabro Pavers & Paving Blocks in Thika, Kenya | Ashland Concrete Systems",
-    h1: "Cabro pavers and paving blocks in Thika, Kenya",
+      "Cabro Pavers & Paving Blocks in Murang'a, Kenya | Ashland Concrete Systems",
+    h1: "Cabro pavers and paving blocks in Murang'a, Kenya",
     intro: [
       `${C.companyName} supplies concrete cabro and paving blocks from ${C.locationLine}. Every product below is listed with its exact length, width and height in millimetres, so you can compare options before you ask for a quotation.`,
       "The range includes rectangular Cabro blocks, wave-profile Uni blocks and angular Pavers in different thicknesses.",
@@ -90,8 +90,8 @@ const CATS = {
     slug: "hollow-blocks",
     nav: "Hollow blocks",
     short: "Hollow blocks",
-    title: "Concrete Hollow Blocks in Thika, Kenya | Ashland Concrete Systems",
-    h1: "Concrete hollow blocks in Thika, Kenya",
+    title: "Concrete Hollow Blocks in Murang'a, Kenya | Ashland Concrete Systems",
+    h1: "Concrete hollow blocks in Murang'a, Kenya",
     intro: [
       `${C.companyName} supplies three-cell hollow concrete blocks from ${C.locationLine}. Each block is listed with its exact length, width and height in millimetres.`,
       "Hollow blocks are used in building construction. The right width depends on your design and your builder's or engineer's specification, so please confirm with us when you enquire.",
@@ -101,8 +101,8 @@ const CATS = {
     slug: "kerb-stones",
     nav: "Kerbs",
     short: "Kerb stones",
-    title: "Concrete Kerb Stones in Thika, Kenya | Ashland Concrete Systems",
-    h1: "Concrete kerb stones in Thika, Kenya",
+    title: "Concrete Kerb Stones in Murang'a, Kenya | Ashland Concrete Systems",
+    h1: "Concrete kerb stones in Murang'a, Kenya",
     intro: [
       `${C.companyName} supplies concrete kerb units for road and landscape edging from ${C.locationLine}. Each kerb is listed with its exact length, width and height in millimetres.`,
       "Kerbs are used to edge roads, driveways and paved areas. Please confirm the right kerb for your project with us before ordering.",
@@ -112,8 +112,8 @@ const CATS = {
     slug: "culverts",
     nav: "Culverts",
     short: "Culverts",
-    title: "Concrete Culverts in Thika, Kenya | Ashland Concrete Systems",
-    h1: "Concrete culverts in Thika, Kenya",
+    title: "Concrete Culverts in Murang'a, Kenya | Ashland Concrete Systems",
+    h1: "Concrete culverts in Murang'a, Kenya",
     intro: [
       `${C.companyName} supplies precast concrete culverts from ${C.locationLine}. Each culvert is listed with its length and internal diameter in millimetres.`,
       "The range has three sizes, 450, 600 and 900 mm internal diameter, each 1 metre long. Please confirm the right culvert for your site and drainage requirements, and any other specifications, with us before ordering.",
@@ -123,8 +123,8 @@ const CATS = {
     slug: "drainage",
     nav: "Drainage",
     short: "Drainage products",
-    title: "Concrete Drainage Products in Thika, Kenya | Ashland Concrete Systems",
-    h1: "Concrete drainage products in Thika, Kenya",
+    title: "Concrete Drainage Products in Murang'a, Kenya | Ashland Concrete Systems",
+    h1: "Concrete drainage products in Murang'a, Kenya",
     intro: [
       `${C.companyName} supplies precast concrete drainage products from ${C.locationLine}. Each product is listed with its length, width and height in millimetres once confirmed.`,
       "Sizes for these products are still being confirmed. Please confirm the right product for your site and drainage requirements with us before ordering.",
@@ -138,8 +138,8 @@ function catInfo(id) {
     slug: id,
     nav: label,
     short: label,
-    title: `${label} in Thika, Kenya | Ashland Concrete Systems`,
-    h1: `${label} in Thika, Kenya`,
+    title: `${label} in Murang'a, Kenya | Ashland Concrete Systems`,
+    h1: `${label} in Murang'a, Kenya`,
     intro: [
       `${C.companyName} supplies ${label.toLowerCase()} from ${C.locationLine}. Each product is listed with its exact dimensions in millimetres.`,
       "Please confirm with us that a product suits your project before ordering.",
@@ -218,7 +218,7 @@ ${body}
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div><a class="footer-logo" href="/" aria-label="Home"><img src="/assets/logo/ashland-logo.webp" alt="Ashland Concrete Systems Ltd" width="900" height="604" loading="lazy"></a>
-      <p>Concrete paving, hollow blocks, kerbs, culverts and drainage products from Thika, Kenya.</p></div>
+      <p>Concrete paving, hollow blocks, kerbs, culverts and drainage products from Murang'a, Kenya.</p></div>
     <div><h2>Products</h2><ul>${catIds.map((id) => `<li><a href="${catUrl(id)}">${esc(catInfo(id).nav)}</a></li>`).join("")}<li><a href="/quantity-calculator/">Quantity calculator</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
     <div><h2>Company</h2><ul><li><a href="/#about">About Us</a></li><li><a href="/#contact">Contact</a></li><li><a href="/careers/">Careers</a></li><li><a href="/privacy.html">Privacy notice</a></li><li><a href="/assets/Ashland-Product-Catalogue.pdf" download="Ashland-Product-Catalogue.pdf">Product catalogue (PDF)</a></li></ul></div>
     <div><h2>Reach us</h2><p>${esc(C.locationLine)}<br>${esc(C.postalLine)}</p>
@@ -282,7 +282,7 @@ for (const id of catIds) {
     list = P.filter((p) => p.category === id),
     url = catUrl(id);
   const desc = trunc(
-    `${info.short} from ${C.companyName}, Thika, Kenya. ${list.length} product${list.length > 1 ? "s" : ""} with ${catDef(id).dimLabels || list.some((p) => [p.dims.l, p.dims.w, p.dims.h].some((v) => v == null)) ? "" : "exact "}sizes in mm. Request a quotation on WhatsApp.`,
+    `${info.short} from ${C.companyName}, Murang'a, Kenya. ${list.length} product${list.length > 1 ? "s" : ""} with ${catDef(id).dimLabels || list.some((p) => [p.dims.l, p.dims.w, p.dims.h].some((v) => v == null)) ? "" : "exact "}sizes in mm. Request a quotation on WhatsApp.`,
   );
   const bc = [
     ["Home", "/"],
@@ -334,9 +334,9 @@ for (const p of P) {
     [info.nav, catUrl(p.category)],
     [p.name, null],
   ];
-  const title = `${p.name}${dimsText(p) ? ` – ${dimsText(p)}` : ""} | ${info.short} in Thika`;
+  const title = `${p.name}${dimsText(p) ? ` – ${dimsText(p)}` : ""} | ${info.short} in Murang'a`;
   const desc = trunc(
-    `${p.name}${dimsText(p) ? `, ${dimsText(p)}` : ""}. ${p.description} Thika, Kenya – request a quotation on WhatsApp.`,
+    `${p.name}${dimsText(p) ? `, ${dimsText(p)}` : ""}. ${p.description} Murang'a, Kenya – request a quotation on WhatsApp.`,
   );
   const related = P.filter(
     (o) => o.category === p.category && o.id !== p.id,
@@ -423,9 +423,9 @@ const FAQ = [
 ];
 {
   const url = "/faq/",
-    title = "FAQ | Ashland Concrete Systems Limited, Thika",
+    title = "FAQ | Ashland Concrete Systems Limited, Murang'a",
     desc =
-      "Answers about ordering cabro pavers, hollow blocks and kerb stones from Ashland Concrete Systems Limited in Thika: quotations, sizes, quantities and delivery.";
+      "Answers about ordering cabro pavers, hollow blocks and kerb stones from Ashland Concrete Systems Limited in Murang'a: quotations, sizes, quantities and delivery.";
   write(
     url,
     layout({
