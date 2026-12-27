@@ -112,3 +112,7 @@ Edit the text between the quotes (or between the tags), keep the punctuation aro
 - `.github/`, `tools/`, `lib/`, `api/`, `functions/` and the other files in `js/`.
 - `leadCapture` in `js/config.js`: switch it on only when a developer has set up the server settings (see [runbook](runbook.md)).
 - Never paste passwords, tokens or API keys into any file in this repository.
+
+## About page
+
+Content lives in `js/about-data.js` (lead, story, photos, projects, permits, team, customer comments). Every section is hidden until it has entries. Photos go in `assets/images/about/` (WebP, 1600 x 1000 px, under 300 KB; run the size report first). Write alt text that says only what is visible. Only add documents and customer comments you are allowed to show. After editing, run `node tools/build_pages.mjs` and preview `/about/`.
