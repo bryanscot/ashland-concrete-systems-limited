@@ -12,7 +12,7 @@ let hasDomain = false;
 
 /* ---------- load site data ---------- */
 const ctx = vm.createContext({ window: {} });
-for (const f of ["js/config.js", "js/products.js", "js/whatsapp.js", "js/jobs.js"])
+for (const f of ["js/config.js", "js/products.js", "js/whatsapp.js", "js/jobs.js", "js/about-data.js"])
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx);
 const C = ctx.window.ASHLAND_CONFIG,
   P = ctx.window.ASHLAND_PRODUCTS,
@@ -155,7 +155,7 @@ const prodUrl = (p) => `/products/${p.id}/`;
 /* ---------- shared layout ---------- */
 const NAV = [
   ["Home", "/"],
-  ["About Us", "/#about"],
+  ["About Us", "/about/"],
   ["Products", "/#products"],
   ["Calculator", "/quantity-calculator/"],
   ["FAQ", "/faq/"],
@@ -220,7 +220,7 @@ ${body}
     <div><a class="footer-logo" href="/" aria-label="Home"><img src="/assets/logo/ashland-logo.webp" alt="Ashland Concrete Systems Ltd" width="900" height="604" loading="lazy"></a>
       <p>Concrete paving, hollow blocks, kerbs, culverts and drainage products from Thika, Kenya.</p></div>
     <div><h2>Products</h2><ul>${catIds.map((id) => `<li><a href="${catUrl(id)}">${esc(catInfo(id).nav)}</a></li>`).join("")}<li><a href="/quantity-calculator/">Quantity calculator</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
-    <div><h2>Company</h2><ul><li><a href="/#about">About Us</a></li><li><a href="/#contact">Contact</a></li><li><a href="/careers/">Careers</a></li><li><a href="/privacy.html">Privacy notice</a></li><li><a href="/assets/Ashland-Product-Catalogue.pdf" download="Ashland-Product-Catalogue.pdf">Product catalogue (PDF)</a></li></ul></div>
+    <div><h2>Company</h2><ul><li><a href="/about/">About Us</a></li><li><a href="/#contact">Contact</a></li><li><a href="/careers/">Careers</a></li><li><a href="/privacy.html">Privacy notice</a></li><li><a href="/assets/Ashland-Product-Catalogue.pdf" download="Ashland-Product-Catalogue.pdf">Product catalogue (PDF)</a></li></ul></div>
     <div><h2>Reach us</h2><p>${esc(C.locationLine)}<br>${esc(C.postalLine)}</p>
       <p><a href="tel:${C.phoneTel}">${esc(C.phoneDisplay)}</a><br><a data-wa-general href="${waGeneral}" target="_blank" rel="noopener">WhatsApp</a></p></div>
   </div>
@@ -621,6 +621,52 @@ function patchIndex() {
   if (!pubJobs.length) warnings.push("Careers: no vacancy is marked published in js/jobs.js.");
 }
 patchIndex();
+
+/* ---------- about page (content comes from js/about-data.js) ---------- */
+{
+  const A = ctx.window.ASHLAND_ABOUT || {};
+  const url = "/about/";
+  const where = C.addressLocality || "Kenya";
+  const title = `About ${C.companyName} | Concrete products, ${where}`;
+  const desc = trunc(`Who ${C.companyName} is, what we make and how to order: cabro pavers, hollow blocks, kerbs, culverts and drainage products from ${C.locationLine}.`);
+  const img = (src, alt, extra = "") => { check(src); return `<img src="${asset(src)}" alt="${esc(alt || "")}" loading="lazy" width="1200" height="800"${extra}>`; };
+  const photos = (A.photos || []).filter((p) => p && p.src);
+  for (const p of photos) if (!p.alt) warnings.push(`About page: photo ${p.src} has no alt text (describe what is visible).`);
+  const groups = [];
+  for (const p of photos) { const g = p.group || "Photos"; let e = groups.find((x) => x[0] === g); if (!e) groups.push((e = [g, []])); e[1].push(p); }
+  const fig = (p) => `<figure${p.wide ? ' class="wide"' : ""}><a class="about-zoom" href="${asset(p.src)}" data-alt="${esc(p.alt || "")}" data-cap="${esc(p.caption || "")}">${img(p.src, p.alt)}</a>${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}</figure>`;
+  const sec = (inner, alt = false, id = "") => `<section class="section${alt ? " section-alt" : ""}"${id ? ` id="${id}"` : ""}><div class="wrap">${inner}</div></section>`;
+  const head = (h, p = "") => `<div class="section-head"><h2>${esc(h)}</h2>${p ? `<p>${esc(p)}</p>` : ""}</div>`;
+  const hp = A.heroPhoto && A.heroPhoto.src ? A.heroPhoto : null;
+  const nums = (A.numbers || []).filter((n) => n && n.value && n.label);
+  const cats = catIds.map((id) => ({ id, list: P.filter((p) => p.category === id) })).filter((c) => c.list.length);
+  const embed = /^https:\/\/www\.google\.com\/maps\/embed/.test(C.mapEmbedUrl || "") ? `<div class="map-embed"><iframe src="${esc(C.mapEmbedUrl)}" title="Map showing the ${esc(C.companyName)} factory yard" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>` : "";
+  const dir = WAJS.directionsLink();
+  const mapBtns = dir
+    ? `<a class="btn btn-primary" href="${dir}" target="_blank" rel="noopener">Get directions</a><a class="btn btn-ghost-dark" href="${WAJS.mapLink()}" target="_blank" rel="noopener">View on Google Maps</a>`
+    : `<a class="btn btn-ghost-dark" href="${WAJS.mapLink()}" target="_blank" rel="noopener">Open in Google Maps</a>`;
+  const body = [
+    `<section class="page-hero about-hero"><div class="wrap">${crumbs([["Home", "/"], ["About Us", null]])}<h1>About Ashland Concrete Systems</h1><p class="lead">${esc(A.lead || `We make and supply concrete products from ${C.locationLine}.`)}</p>
+<div class="about-actions"><a class="btn btn-wa" data-wa-general href="${waGeneral}" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn btn-ghost-dark" href="#visit">Find us</a></div>
+${hp ? `<figure class="about-hero-photo">${img(hp.src, hp.alt).replace('loading="lazy" ', "")}${hp.caption ? `<figcaption>${esc(hp.caption)}</figcaption>` : ""}</figure>` : ""}</div></section>`,
+    nums.length ? `<section class="about-numbers" aria-label="Ashland in figures"><div class="wrap">${nums.map((n) => `<div><b>${esc(n.value)}</b><span>${esc(n.label)}</span></div>`).join("")}</div></section>` : "",
+    `<section class="section"><div class="wrap about-grid"><div><h2>Who we are</h2>${(A.story || []).map((s) => `<p>${esc(s)}</p>`).join("")}<p class="note">We are an eTIMS-compliant business.</p></div>
+<dl class="facts"><div><dt>Based in</dt><dd>${esc([String(C.locationLine).split(",")[1], C.addressLocality].filter(Boolean).map((x) => x.trim()).join(", ") || C.locationLine)}</dd></div><div><dt>Product groups</dt><dd>${cats.map((c) => esc(catInfo(c.id).nav)).join(", ")}</dd></div><div><dt>Catalogue</dt><dd>${P.length} products</dd></div><div><dt>Quotations</dt><dd>By WhatsApp or phone</dd></div></dl></div></section>`,
+    sec(`${head("What we make", "Every product has its own page with sizes and photos.")}<div class="about-cats">${cats.map((c) => `<a class="about-cat" href="${catUrl(c.id)}"><img src="${asset(c.list[0].image)}" alt="" loading="lazy" width="600" height="450"><div><h3>${esc(catInfo(c.id).nav)}</h3><p>${c.list.length} product${c.list.length > 1 ? "s" : ""}</p></div></a>`).join("")}</div>`, true),
+    ...groups.map(([g, list], i) => sec(`${head(g)}<div class="about-gallery">${list.map(fig).join("")}</div>`, i % 2 === 1)),
+    sec(proofHtml().replace('<div class="wrap proof">', '<div class="proof">'), groups.length % 2 === 0),
+    (A.projects || []).length ? sec(`${head("Our work", "Finished jobs using our products.")}<div class="about-projects">${A.projects.map((p) => `<article>${p.photo ? `<a class="about-zoom" href="${asset(p.photo)}" data-alt="${esc(p.alt || p.title || "")}" data-cap="${esc(p.title || "")}">${img(p.photo, p.alt || p.title)}</a>` : ""}<div class="body"><h3>${esc(p.title || "")}</h3><p class="meta">${esc([p.place, p.products].filter(Boolean).join(" · "))}</p>${p.note ? `<p>${esc(p.note)}</p>` : ""}</div></article>`).join("")}</div>`) : "",
+    (A.documents || []).length ? sec(`${head("Permits and certificates", "Documents you can ask to see.")}<div class="about-docs">${A.documents.map((d) => `<article>${d.image ? img(d.image, d.title) : ""}<h3>${esc(d.title || "")}</h3>${d.detail ? `<p>${esc(d.detail)}</p>` : ""}${d.file ? `<a class="btn btn-ghost-dark" href="${asset(d.file)}">View document</a>` : ""}</article>`).join("")}</div>`, true) : "",
+    (A.team || []).length ? sec(`${head("The people behind the products")}<div class="about-team">${A.team.map((t) => `<figure>${t.photo ? img(t.photo, t.alt || t.name) : ""}<figcaption>${esc(t.name || "")}${t.role ? `<span>${esc(t.role)}</span>` : ""}</figcaption></figure>`).join("")}</div>`) : "",
+    (A.testimonials || []).length ? sec(`${head("What customers say")}<div class="about-quotes">${A.testimonials.map((t) => `<blockquote><p>“${esc(t.quote || "")}”</p><cite>${esc(t.name || "")}${t.role ? ` <span>${esc(t.role)}</span>` : ""}</cite></blockquote>`).join("")}</div>`, true) : "",
+    sec(`${head("How to order")}<div class="steps-grid"><div class="step-card"><b>1</b><h3>Choose</h3><p>Browse the catalogue and pick the product and size you need.</p></div><div class="step-card"><b>2</b><h3>Message us</h3><p>Tap Enquire on WhatsApp, or call, and tell us the quantity and your project location.</p></div><div class="step-card"><b>3</b><h3>Get a quotation</h3><p>We reply with a quotation and availability.</p></div><div class="step-card"><b>4</b><h3>Confirm</h3><p>Confirm with us that the product suits your project, then place your order.</p></div></div>`, true),
+    sec(`<div class="about-grid about-visit"><div><h2>Visit or contact us</h2><p>${esc(C.locationLine)}<br>${esc(C.postalLine)}</p><p><a href="tel:${C.phoneTel}">${esc(C.phoneDisplay)}</a><br><a data-wa-general href="${waGeneral}" target="_blank" rel="noopener">WhatsApp</a></p><div class="about-actions">${mapBtns}</div>${pinOk ? "" : `<p class="note">The map link searches for the address. It is not a surveyed pin, so please call if you need directions.</p>`}</div>${embed ? `<div>${embed}</div>` : ""}</div>`, false, "visit"),
+    `<section class="about-cta"><div class="wrap"><h2>Ready to price your project?</h2><p>Send us the product, quantity and your location, and we will reply with a quotation.</p><div class="about-actions"><a class="btn btn-wa" data-wa-general href="${waGeneral}" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn btn-ghost" href="/#quote">Request a quote</a><a class="btn btn-ghost" href="tel:${C.phoneTel}">Call us</a></div></div></section>`,
+  ].join("\n");
+  write(url, layout({ url, title, desc, scripts: ["/js/about-page.js"], image: hp ? hp.src : undefined, body,
+    jsonld: [{ "@context": "https://schema.org", "@type": "AboutPage", name: title, ...(hasDomain ? { url: abs(url) } : {}), about: localBusinessLd() }, crumbLd([["Home", "/"], ["About Us", null]])] }));
+  if (!photos.length) warnings.push("About page: no photos yet in js/about-data.js (add factory, yard and product photos to build trust).");
+}
 
 /* ---------- sitemap ---------- */
 if (hasDomain) {
