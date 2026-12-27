@@ -65,7 +65,7 @@ window.ASHLAND_PRODUCTS = [
     name: "Ashland Cabro 80",
     category: "paving",
     dims: { l: 200, w: 100, h: 80 },
-    image: "assets/images/ashland-cabro-80-block.webp",
+    image: "assets/images/test 4.png",
     inUseImage: "assets/images/ashland-cabro-80-driveway.webp",
     alt: "Ashland Cabro 80, a rectangular grey concrete paving block",
     description: "Rectangular concrete paving block, 80 mm thick.",
